@@ -80,6 +80,18 @@ export function drawGarland(ctx: CanvasRenderingContext2D, kind: string, width: 
       rect(ctx, x, 10, 1, 3, '#e3b23c');
       rect(ctx, x - 1, 13, 3, 1, '#b8433a');
     }
+  } else if (kind === 'fairyLights') {
+    // a dark wire in shallow loops, with a warm bulb and a soft glow every few pixels
+    const bulbs = ['#f4dc8c', '#f7f0dc', '#f0a43a', '#f4dc8c', '#d97a62'];
+    for (let x = 8, i = 0; x < width - 8; x++, i++) {
+      const y = 6 + Math.round(3 * Math.sin(((i % 24) / 24) * Math.PI));
+      rect(ctx, x, y, 1, 1, LEAF_DARK);
+      if (i % 6 === 3) {
+        const c = bulbs[Math.floor(i / 6) % bulbs.length];
+        rect(ctx, x - 1, y, 3, 4, 'rgba(244,220,140,0.3)');
+        rect(ctx, x, y + 1, 1, 2, c);
+      }
+    }
   } else if (kind === 'neonStrip') {
     // pink and blue neon tubes with a soft glow
     for (let x = 8; x < width - 8; x++) {
@@ -190,6 +202,44 @@ export const DRAW_DECO: Record<string, (ctx: CanvasRenderingContext2D) => void> 
       rect(ctx, x, y, 2, 2, '#f5b8c8');
       rect(ctx, x, y, 1, 1, '#ffffff');
     }
+  },
+  pineTree: (ctx) => {
+    box(ctx, 3, 18, 8, 6, POT, WOOD_DEEP);
+    rect(ctx, 6, 15, 2, 3, WOOD_DEEP);
+    // three tiers of branches, each wider than the one above
+    for (const [top, rows] of [
+      [2, 4],
+      [5, 5],
+      [9, 7],
+    ])
+      for (let j = 0; j < rows; j++) rect(ctx, 6 - j, top + j, 2 + j * 2, 1, j === rows - 1 ? LEAF_DARK : LEAF);
+    rect(ctx, 6, 0, 2, 3, '#f4dc8c');
+    for (const [x, y, c] of [
+      [5, 5, '#f4dc8c'],
+      [8, 7, '#d97a62'],
+      [4, 9, '#f0a43a'],
+      [7, 11, '#f4dc8c'],
+      [3, 14, '#d97a62'],
+      [10, 14, '#f4dc8c'],
+    ] as const)
+      rect(ctx, x, y, 1, 1, c);
+  },
+  strawberryCrate: (ctx) => {
+    for (const [x, y] of [
+      [1, 3],
+      [5, 2],
+      [9, 3],
+      [12, 2],
+      [3, 1],
+      [7, 0],
+    ]) {
+      rect(ctx, x, y + 1, 3, 3, '#d0433f');
+      rect(ctx, x + 1, y + 4, 1, 1, '#d0433f');
+      rect(ctx, x, y, 3, 1, LEAF);
+      rect(ctx, x + 1, y + 2, 1, 1, '#f4dc8c');
+    }
+    box(ctx, 0, 6, 16, 6, '#c9a46e', WOOD_DEEP);
+    rect(ctx, 1, 8, 14, 1, WOOD_DEEP);
   },
   coffeeSacks: (ctx) => {
     for (const [x, y] of [

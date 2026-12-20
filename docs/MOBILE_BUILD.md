@@ -9,7 +9,7 @@ Viet Bake Shop Simulator ships to phones with **Capacitor 7**: the same Vite bui
 | App ID / bundle ID | `com.michcakee.vietbakeshop` |
 | App name | Viet Bake Shop Simulator |
 | Name under the icon | Viet Bake Shop Sim |
-| Version | 3.1.0 (`package.json`, Android `versionName`, iOS `MARKETING_VERSION`) |
+| Version | 3.2.0 (`package.json`, Android `versionName`, iOS `MARKETING_VERSION`) |
 | Build number | Android `versionCode` 1, iOS `CURRENT_PROJECT_VERSION` 1 |
 | Web assets | `dist/` → `android/app/src/main/assets/public`, `ios/App/App/public` (generated, git-ignored) |
 | Config | [`capacitor.config.ts`](../capacitor.config.ts) |

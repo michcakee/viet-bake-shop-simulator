@@ -74,6 +74,10 @@ bakery,tycoon,business,vietnamese,banh mi,cozy,pixel,economics,cafe,shop,manager
 
 ("Simulator" is already in the app name, so it is left out of the keywords.)
 
+## What's new (3.2.0)
+
+A winter decoration set from Đà Lạt in the star shop: fairy lights, a little pine and a crate of strawberries.
+
 ## What's new (3.1.0)
 
 Now called Viet Bake Shop Simulator. Meet the Dream team: Vy, Yen Vy, Hieu, Sang and Phuong Khanh, five all-rounders who serve anything at lightning speed and earn the biggest tips in town. Unlock them with diamonds you earn on 3-star days, or all at once with one purchase. The tutorial and Bà's lessons make the next button to tap shine, with a little arrow, until you tap it. Plus a step-by-step first day with Bà, your first customer Kevin Nguyen (who later asks for a job), quests and a star shop for new looks, a clearer day report, and a new first recipe: bánh mì que. The game now asks your name, and the last recipe in the book is a secret worth playing for.

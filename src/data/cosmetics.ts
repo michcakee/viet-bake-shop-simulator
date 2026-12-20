@@ -42,7 +42,7 @@ export const COSMETICS: CosmeticDef[] = [
 ];
 
 /** How many choices each paint list has (the lists themselves are drawn in ui/pixel/scene.ts). */
-export const STYLE_COUNTS = { wall: 10, pattern: 4, floor: 8, counter: 8, garland: 5, awning: 6, sign: 5, uniform: 10 } as const;
+export const STYLE_COUNTS = { wall: 10, pattern: 4, floor: 8, counter: 8, garland: 6, awning: 6, sign: 5, uniform: 10 } as const;
 
 /** Bà's tip jar: once every look is bought, stars still turn into cash for the bakery. */
 export const STAR_CASH = { stars: 10, cash: 150 };

@@ -7208,6 +7208,7 @@ html[data-motion='reduced'] .menu-cursor {
 .garland-swatch.g-silkLanterns { background: radial-gradient(circle, #d0634f 3px, transparent 3.5px) 0 0 / 10px 10px, radial-gradient(circle, #f4dc8c 3px, #f7efd8 3.5px) 5px 0 / 10px 10px !important; }
 .garland-swatch.g-flowerGarland { background: radial-gradient(circle, #efb6a0 2px, transparent 2.5px) 0 0 / 8px 8px, linear-gradient(#f7efd8 45%, #4f7d46 45% 55%, #f7efd8 55%) !important; }
 .garland-swatch.g-tetBanner { background: linear-gradient(#e3b23c 0 15%, #b8433a 15% 85%, #e3b23c 85%) !important; }
+.garland-swatch.g-fairyLights { background: radial-gradient(circle, #f4dc8c 0 2px, transparent 3px) 0 0 / 10px 10px, #4f7d46 !important; }
 .garland-swatch.g-neonStrip { background: linear-gradient(90deg, #f48fbf 0 50%, #8fd8f0 50%) !important; box-shadow: 0 0 6px #f48fbf; }
 .deco-set {
   margin: 10px 0 14px;

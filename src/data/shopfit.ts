@@ -41,6 +41,9 @@ export type DecoId =
   | 'neonStrip'
   | 'coffeeSacks'
   | 'stoolStack'
+  | 'fairyLights'
+  | 'pineTree'
+  | 'strawberryCrate'
   | 'fishTank'
   | 'wallClock'
   | 'parkedMoto';
@@ -69,6 +72,9 @@ export const DECOS: Record<DecoId, DecoDef> = {
   neonStrip: { id: 'neonStrip', name: 'Neon light strip', cost: 10, kind: 'garland' },
   coffeeSacks: { id: 'coffeeSacks', name: 'Coffee bean sacks', cost: 10, kind: 'floor', w: 18, h: 12 },
   stoolStack: { id: 'stoolStack', name: 'Stack of plastic stools', cost: 12, kind: 'floor', w: 10, h: 18 },
+  fairyLights: { id: 'fairyLights', name: 'Fairy lights', cost: 8, kind: 'garland' },
+  pineTree: { id: 'pineTree', name: 'Little pine with lights', cost: 14, kind: 'floor', w: 14, h: 24 },
+  strawberryCrate: { id: 'strawberryCrate', name: 'Crate of strawberries', cost: 10, kind: 'floor', w: 16, h: 12 },
   fishTank: { id: 'fishTank', name: 'Goldfish tank', cost: 18, kind: 'floor', w: 18, h: 18 },
   wallClock: { id: 'wallClock', name: 'Wall clock', cost: 9, kind: 'fixed' },
   parkedMoto: { id: 'parkedMoto', name: 'Your moto, parked outside', cost: 15, kind: 'fixed' },
@@ -85,10 +91,11 @@ export const DECO_SETS: DecoSet[] = [
   { id: 'daLat', name: 'Đà Lạt flower café', items: ['flowerGarland', 'flowerCart', 'hydrangea'] },
   { id: 'tet', name: 'Tết red and gold', items: ['tetBanner', 'kumquatTree', 'peachBlossom'] },
   { id: 'saigon', name: 'Saigon coffee bar', items: ['neonStrip', 'coffeeSacks', 'stoolStack'] },
+  { id: 'winter', name: 'Đà Lạt winter', items: ['fairyLights', 'pineTree', 'strawberryCrate'] },
   { id: 'extras', name: 'Little extras', items: ['fishTank', 'wallClock', 'parkedMoto'] },
 ];
 
-export const GARLANDS: (DecoId | 'bunting')[] = ['bunting', 'silkLanterns', 'flowerGarland', 'tetBanner', 'neonStrip'];
+export const GARLANDS: (DecoId | 'bunting')[] = ['bunting', 'silkLanterns', 'flowerGarland', 'tetBanner', 'neonStrip', 'fairyLights'];
 export const GARLAND_NAMES: Record<DecoId | 'bunting', string> = { bunting: 'Bunting', ...Object.fromEntries(Object.values(DECOS).map((d) => [d.id, d.name])) } as Record<DecoId | 'bunting', string>;
 
 /** Things you can drag around the floor: the plant and hoa mai from the Decorate list, and star-shop floor pieces. */
@@ -108,6 +115,8 @@ export const DEFAULT_POS: Record<string, { x: number; y: number }> = {
   peachBlossom: { x: 220, y: 80 },
   coffeeSacks: { x: 194, y: 86 },
   stoolStack: { x: 222, y: 82 },
+  pineTree: { x: 220, y: 100 },
+  strawberryCrate: { x: 8, y: 104 },
   fishTank: { x: 8, y: 96 },
 };
 
