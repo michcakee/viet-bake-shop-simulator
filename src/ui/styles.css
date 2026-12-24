@@ -7315,3 +7315,5 @@ html[data-motion='reduced'] .menu-cursor {
 .order-who { grid-column: 3; grid-row: 1 / span 2; }
 .order-what { grid-column: 4; grid-row: 1; justify-self: end; }
 .order-act { grid-column: 4; grid-row: 2; justify-self: end; white-space: nowrap; }
+/* A first-time player's story picker: the one story, not a grid of locks. */
+.scenario-grid.just-one { grid-template-columns: minmax(0, 520px); }

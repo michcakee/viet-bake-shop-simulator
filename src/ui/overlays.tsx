@@ -238,6 +238,8 @@ export function DayReport() {
           ? 'Phew. Close one.'
           : is.netProfit > 0
             ? 'Sales didn’t cover the costs today, but the prize money did. Keep going!'
+          : r.day === 1
+            ? `First day done: you served ${t.served} of ${t.customers}! Only a few people know about you yet, so the rent is bigger than the sales today. That’s normal.`
           : r.stars === 3
             ? 'Three stars, but the costs were bigger than the sales. The Money page shows where it went.'
           : r.day <= 7

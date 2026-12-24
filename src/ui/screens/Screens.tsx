@@ -277,10 +277,11 @@ export function NewGame({ onBack, onStart }: { onBack: () => void; onStart: () =
     <main className="setup-screen">
       <div className="setup-card wide">
         <h1>New bakery</h1>
-        <h2 className="h3">Choose your story</h2>
-        <p className="small muted">Six ways to run a bakery. Same game, different money, place and goal.</p>
-        <div className="scenario-grid stories" role="radiogroup" aria-label="Story">
-          {SCENARIO_ORDER.map((id) => {
+        <h2 className="h3">{graduated ? 'Choose your story' : 'Your story'}</h2>
+        <p className="small muted">{graduated ? 'Six ways to run a bakery. Same game, different money, place and goal.' : 'Everyone starts in Bà’s bakery. Five more stories open after her first week.'}</p>
+        <div className={`scenario-grid stories ${graduated ? '' : 'just-one'}`} role="radiogroup" aria-label="Story">
+          {/* A first-time player sees only the story they can play; the others appear once they're open. */}
+          {SCENARIO_ORDER.filter((id) => graduated || id === 'family').map((id) => {
             const sc = SCENARIOS[id];
             const locked = id !== 'family' && !graduated;
             return (
@@ -303,7 +304,7 @@ export function NewGame({ onBack, onStart }: { onBack: () => void; onStart: () =
         </div>
         {!graduated && (
           <p className="small">
-            The other five stories open after Bà’s first week (day 8). Played before?{' '}
+            Played before?{' '}
             <button type="button" className="link-btn" onClick={() => setPrefs({ graduated: true })}>
               Unlock them now
             </button>
@@ -454,10 +455,8 @@ const INTRO = [
   { vi: 'Mở cửa nào!', en: "Let's open the doors." },
 ];
 
-const INTRO_GUIDED = [
-  { vi: 'Tiệm bánh là của con rồi.', en: 'The bakery is yours now.' },
-  { vi: 'Bà sẽ chỉ con từng bước.', en: 'I’ll show you, one step at a time.' },
-];
+// One line, then straight into the first lesson card (which says the rest).
+const INTRO_GUIDED = [{ vi: 'Tiệm bánh là của con rồi.', en: 'The bakery is yours now.' }];
 
 export function IntroLines({ onDone, guided = false }: { onDone: () => void; guided?: boolean }) {
   const { state } = useGame();

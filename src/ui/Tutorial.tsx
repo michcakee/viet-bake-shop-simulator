@@ -21,7 +21,7 @@ interface Step {
 export const TUTORIAL: Step[] = [
   {
     title: 'This is your bakery',
-    text: 'Customers come in at the door, line up at the counter and buy what’s in the glass case. Let’s run your first day together.',
+    text: 'I’ll show you one step at a time. Customers come in at the door, line up at the counter and buy what’s in the glass case. Let’s run your first day together.',
     icon: 'shop',
     spot: 'tut-next',
     next: { label: 'Let’s go!', hint: 'tut:welcome' },
