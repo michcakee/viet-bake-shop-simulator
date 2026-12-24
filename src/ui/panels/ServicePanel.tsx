@@ -295,50 +295,19 @@ export function ServicePanel({ paused, setPaused, speed, setSpeed, activeId, set
         <span style={{ left: '58%' }}>Afternoon</span>
         <span style={{ left: '84%' }}>Last call</span>
       </div>
-      <GoalMeter />
-      <ChallengeChip compact />
-      <div className="service-controls">
-        <Btn kind="ghost" onClick={() => setPaused(!paused)} aria-label={paused ? 'Resume' : 'Pause'} aria-pressed={paused}>
-          <Sprite name={paused ? 'playIcon' : 'pause'} scale={2} /> <span className="btn-text">{paused ? 'Resume' : 'Pause'}</span>
-        </Btn>
-        <Btn kind="ghost" onClick={() => setSpeed(speed === 1 ? 2 : 1)} aria-pressed={speed === 2} aria-label={speed === 2 ? 'Fast speed' : 'Normal speed'}>
-          <Sprite name="fast" scale={2} /> <span className="btn-text">{speed === 2 ? 'Fast' : 'Normal'}</span>
-        </Btn>
-        <Btn
-          kind={svc.auto ? 'primary' : 'go'}
-          className={`ba-help-btn ${baTip || baStep ? 'glow' : ''}`}
-          data-spot="ba-help"
-          aria-pressed={svc.auto}
-          title={svc.auto ? 'Take the counter back' : 'Bà serves everyone for you; tap again to take over'}
-          onClick={() => {
-            dispatch({ type: svc.auto ? 'takeBack' : 'handOver' });
-            if (!s.hints.includes('baHelpTip')) dispatch({ type: 'hint', id: 'baHelpTip' });
-          }}
-        >
-          {svc.auto ? 'I’ll serve' : 'Bà, help!'}
-          {!svc.auto && <span className="btn-sub">no tips · no XP</span>}
-        </Btn>
-        <Btn kind={svc.lastCall ? 'primary' : 'plain'} disabled={!canLastCall} onClick={() => dispatch({ type: 'lastCall', on: !svc.lastCall })} aria-pressed={svc.lastCall} title="Pastries 40% off for the last hour">
-          {svc.lastCall ? 'LAST CALL! −40%' : canLastCall ? 'Last call' : 'Last call 5pm'}
-        </Btn>
-        <details className="svc-more">
-          <summary>More</summary>
-          <div className="svc-more-items">
-            {s.staff.length > 0 && !svc.auto && (
-              <Btn kind="ghost" onClick={() => dispatch({ type: 'setStaffMode', mode: (s.staffMode ?? 'help') === 'help' ? 'all' : 'help' })} title="Who takes new orders">
-                {(s.staffMode ?? 'help') === 'help' ? 'Team: take every order' : 'Team: leave orders for me'}
-              </Btn>
-            )}
-            <Btn kind="ghost" onClick={() => dispatch({ type: 'skipToClose' })} title="Finish the day instantly">
-              Skip to closing
-            </Btn>
-            <Btn kind="ghost" onClick={() => dispatch({ type: 'closeEarly' })} sfx="bell">
-              Close up now
-            </Btn>
-          </div>
-        </details>
+      <div className="stock-strip" aria-label="What's left">
+        <span className="stock-label">Left to sell</span>
+        {menu.map((p) => {
+          const n = PRODUCTS[p].kind === 'tray' ? s.display[p].qty : makeable(s, p);
+          return (
+            <span key={p} className={`stock-chip ${n === 0 ? 'out' : n < 4 ? 'low' : ''}`} title={PRODUCTS[p].name}>
+              <Sprite name={PRODUCTS[p].kind === 'tray' && n > 0 && s.display[p].quality < 45 ? `${p}:burnt` : p} scale={2} />
+              <b>{n}</b>
+              {n === 0 && <span className="sr-only">sold out</span>}
+            </span>
+          );
+        })}
       </div>
-
       {active ? (
         <Assembly
           key={active.id}
@@ -418,18 +387,50 @@ export function ServicePanel({ paused, setPaused, speed, setSpeed, activeId, set
         </div>
       )}
 
-      <div className="stock-strip" aria-label="What's left">
-        {menu.map((p) => {
-          const n = PRODUCTS[p].kind === 'tray' ? s.display[p].qty : makeable(s, p);
-          return (
-            <span key={p} className={`stock-chip ${n === 0 ? 'out' : n < 4 ? 'low' : ''}`} title={PRODUCTS[p].name}>
-              <Sprite name={PRODUCTS[p].kind === 'tray' && n > 0 && s.display[p].quality < 45 ? `${p}:burnt` : p} scale={2} />
-              <b>{n}</b>
-              {n === 0 && <span className="sr-only">sold out</span>}
-            </span>
-          );
-        })}
+      <GoalMeter />
+      <ChallengeChip compact />
+      <div className="service-controls">
+        <Btn kind="ghost" onClick={() => setPaused(!paused)} aria-label={paused ? 'Resume' : 'Pause'} aria-pressed={paused}>
+          <Sprite name={paused ? 'playIcon' : 'pause'} scale={2} /> <span className="btn-text">{paused ? 'Resume' : 'Pause'}</span>
+        </Btn>
+        <Btn kind="ghost" onClick={() => setSpeed(speed === 1 ? 2 : 1)} aria-pressed={speed === 2} aria-label={speed === 2 ? 'Fast speed' : 'Normal speed'}>
+          <Sprite name="fast" scale={2} /> <span className="btn-text">{speed === 2 ? 'Fast' : 'Normal'}</span>
+        </Btn>
+        <Btn
+          kind={svc.auto ? 'primary' : 'go'}
+          className={`ba-help-btn ${baTip || baStep ? 'glow' : ''}`}
+          data-spot="ba-help"
+          aria-pressed={svc.auto}
+          title={svc.auto ? 'Take the counter back' : 'Bà serves everyone for you; tap again to take over'}
+          onClick={() => {
+            dispatch({ type: svc.auto ? 'takeBack' : 'handOver' });
+            if (!s.hints.includes('baHelpTip')) dispatch({ type: 'hint', id: 'baHelpTip' });
+          }}
+        >
+          {svc.auto ? 'I’ll serve' : 'Bà, help!'}
+          {!svc.auto && <span className="btn-sub">no tips · no XP</span>}
+        </Btn>
+        <Btn kind={svc.lastCall ? 'primary' : 'plain'} disabled={!canLastCall} onClick={() => dispatch({ type: 'lastCall', on: !svc.lastCall })} aria-pressed={svc.lastCall} title="Pastries 40% off for the last hour">
+          {svc.lastCall ? 'LAST CALL! −40%' : canLastCall ? 'Last call' : 'Last call 5pm'}
+        </Btn>
+        <details className="svc-more">
+          <summary>More</summary>
+          <div className="svc-more-items">
+            {s.staff.length > 0 && !svc.auto && (
+              <Btn kind="ghost" onClick={() => dispatch({ type: 'setStaffMode', mode: (s.staffMode ?? 'help') === 'help' ? 'all' : 'help' })} title="Who takes new orders">
+                {(s.staffMode ?? 'help') === 'help' ? 'Team: take every order' : 'Team: leave orders for me'}
+              </Btn>
+            )}
+            <Btn kind="ghost" onClick={() => dispatch({ type: 'skipToClose' })} title="Finish the day instantly">
+              Skip to closing
+            </Btn>
+            <Btn kind="ghost" onClick={() => dispatch({ type: 'closeEarly' })} sfx="bell">
+              Close up now
+            </Btn>
+          </div>
+        </details>
       </div>
+
     </div>
   );
 }

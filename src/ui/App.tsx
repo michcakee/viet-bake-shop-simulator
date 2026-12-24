@@ -32,7 +32,7 @@ import { scrollPageTop } from '../lib/host';
 import { hasKeyboard, typing, useFullscreen } from './web';
 import { GuideProvider, TabHelp, WhatNow } from './Guide';
 import { FEATURE, TAB_FEATURES } from '../data/unlocks';
-import { introStep, nextFeature, tabOn } from '../engine/unlocks';
+import { introStep, tabOn } from '../engine/unlocks';
 import { Settings } from './Settings';
 import { Concepts } from './Concepts';
 import { DreamTeamSheet } from './DreamTeam';
@@ -297,7 +297,6 @@ function Game({ onQuit }: { onQuit: () => void }) {
   const moreTabs = visibleTabs.filter((t) => !t.mobile);
   const lockedTabs = TABS.filter((t) => !tabOn(s, t.id));
   const isNew = (id: Tab) => (s.newFeatures ?? []).some((f) => FEATURE[f].tab === id);
-  const teaser = nextFeature(s);
 
   return (
     <GuideProvider goTo={goTo} tab={tab}>
@@ -369,13 +368,7 @@ function Game({ onQuit }: { onQuit: () => void }) {
                   {isNew(t.id) && <span className="new-dot" aria-label="new" />}
                 </button>
               ))}
-              {/* Desktop shows what's coming as padlocks; phones hide locked tabs entirely. */}
-              {lockedTabs.map((t) => (
-                <span key={t.id} className="tab locked desktop-only" title={teaser && FEATURE[teaser.id].tab === t.id ? teaser.teaser : 'Unlocks as your bakery grows'}>
-                  <Sprite name="lock" scale={2} />
-                  <span className="tab-label">{t.label}</span>
-                </span>
-              ))}
+              {/* Tabs appear as Bà teaches them; what's coming is on the Today page and in More. */}
               {/* Always there on phones: Quests, Concepts and Settings live in it too. */}
               <button type="button" className={`tab mobile-only ${!current.mobile ? 'on' : ''}`} aria-haspopup="dialog" onClick={() => (play('click'), setDrawer('more'))} data-spot="tab-more">
                 <Sprite name="gear" scale={2} />

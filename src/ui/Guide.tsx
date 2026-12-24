@@ -237,10 +237,10 @@ export function IntroCard() {
       {/* Only Bà speaks Vietnamese; everyone else's line is shown in English. */}
       {f.intro.who === 'Bà' ? (
         <>
-          <p className="handwrite lesson-line" lang="vi">
-            {f.intro.vi}
+          <p className="handwrite lesson-line">“{f.intro.en}”</p>
+          <p className="small muted lesson-vi" lang="vi">
+            Bà: {f.intro.vi}
           </p>
-          <p className="small muted lesson-en">“{f.intro.en}”</p>
         </>
       ) : (
         <p className="handwrite lesson-line">“{f.intro.en}”</p>

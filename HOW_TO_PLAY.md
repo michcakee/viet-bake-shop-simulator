@@ -69,7 +69,7 @@ You can switch any time during the day. Tap **Bà, help!** next to the pause but
 
 ## The tabs
 
-On a phone, the first four are in the bottom bar and the rest are under **More**. Tabs you haven't unlocked yet are hidden on phones and shown with a padlock on bigger screens.
+On a phone, the first four are in the bottom bar and the rest are under **More**. Tabs appear as Bà teaches them; on a phone, More lists what is coming next.
 
 | Tab | What it's for |
 | --- | --- |

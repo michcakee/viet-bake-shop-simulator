@@ -483,10 +483,12 @@ export function IntroLines({ onDone, guided = false }: { onDone: () => void; gui
       <div className="intro-says">
         <Speaker who="Bà" />
         <div>
-          <p className="intro-vi" lang="vi" key={i}>
+          <p className="intro-en" key={i}>
+            {i === 0 && state.playerName ? `The bakery is yours now, ${state.playerName}.` : lines[i].en}
+          </p>
+          <p className="intro-vi" lang="vi">
             {lines[i].vi}
           </p>
-          <p className="intro-en">{i === 0 && state.playerName ? `The bakery is yours now, ${state.playerName}.` : lines[i].en}</p>
         </div>
       </div>
       <Btn kind="go" onClick={next} sfx={null} className="big" data-spot="intro-next">

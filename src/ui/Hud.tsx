@@ -58,9 +58,9 @@ export function Hud({ onQuests, onSettings, onHelp, questCount, onConcepts, onDi
           ))}
         </span>
         <span className="hud-stat" title="Reputation: how the neighbourhood rates you">
-          <Sprite name="star" scale={3} />
+          <Sprite name="ribbon" scale={3} />
           <b>{Math.round(s.reputation)}</b>
-          <span className="sr-only">reputation</span>
+          <span className="hud-label">reputation</span>
         </span>
         {(featureOn(s, 'staff.hire') || (s.diamonds ?? 0) > 0 || (s.dreamTeam ?? []).length > 0) && (
           <button type="button" className="hud-stat diamond-chip" onClick={onDiamonds} aria-label={`${s.diamonds ?? 0} diamonds: open the Dream team`} title="Diamonds: unlock the Dream team">
@@ -72,14 +72,14 @@ export function Hud({ onQuests, onSettings, onHelp, questCount, onConcepts, onDi
         <span className="hud-stat" title="Eco score: sourcing, waste and packaging">
           <Sprite name="leaf" scale={3} />
           <b>{eco}</b>
-          <span className="sr-only">eco score</span>
+          <span className="hud-label">eco</span>
         </span>
         )}
         {featureOn(s, 'customers.regulars') && (
         <span className="hud-stat" title="Community: donations, good service and being a good neighbour">
           <Sprite name="heart" scale={3} />
           <b>{Math.round(s.community)}</b>
-          <span className="sr-only">community</span>
+          <span className="hud-label">community</span>
         </span>
         )}
       </div>

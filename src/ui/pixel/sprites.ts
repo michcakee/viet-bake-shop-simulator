@@ -529,6 +529,7 @@ export const SPRITES: Record<string, string[]> = {
   coin: ['..oooo..', '.oyyyyo.', 'oyywyyYo', 'oyyYyyYo', 'oyyYyyYo', 'oyyyyYYo', '.oYYYYo.', '..oooo..'],
   diamond: ['.oooooo.', 'owwiitIo', 'oooooooo', 'oiwiiIto', '.oiiIto.', '..oiIo..', '...oo...'],
   heart: ['.oo..oo.', 'orroorro', 'orwrrrro', 'orrrrrro', '.orrrro.', '..orro..', '...oo...'],
+  ribbon: ['..oooo..', '.oppppo.', 'oppyyppo', 'opyyyypo', 'oppyyppo', '.oppppo.', '.ogooog.', '.oo..oo.'],
   star: ['...oo...', '...oyo..', 'ooooyooo', 'oyyyyyyo', '.oyyyyo.', '.oyooyo.', 'oyo..oyo', 'oo....oo'],
   leaf: ['.....ooo', '...oollo', '..ollgGo', '.olgggGo', '.oggGGo.', 'oGGGoo..', 'oGoo....', 'oo......'],
   sun: ['..y..y..', 'y.oooo.y', '.oyyyyo.', '.oyyyyo.', 'yoyyyyoy', '.oyyyyo.', 'y.oooo.y', '..y..y..'],

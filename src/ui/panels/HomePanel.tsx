@@ -185,6 +185,9 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
   const catering = s.effects.find((e) => e.id === 'catering' && Number(e.data?.day) === s.day);
   // While the first-day walkthrough runs, it is the only voice: this page shows just the Open card.
   const lesson = tutorialOn(s);
+  // While Bà is teaching something, the page keeps to that lesson and today's essentials.
+  const focus = !!s.intro?.active;
+  const shown = focus ? 1 : 2;
 
   if (lesson)
     return (
@@ -237,7 +240,7 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
             <>
               <b className="todo-head">Before you open</b>
               <ul className="warnings">
-                {warnings.slice(0, 2).map((w) => (
+                {warnings.slice(0, shown).map((w) => (
                   <li key={w.text} className={w.big ? 'big-problem' : ''}>
                     <Sprite name="bell" scale={2} />
                     <span>{w.text}</span>
@@ -247,11 +250,11 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
                   </li>
                 ))}
               </ul>
-              {warnings.length > 2 && (
+              {warnings.length > shown && (
                 <details className="more-todos">
-                  <summary>{warnings.length - 2} more</summary>
+                  <summary>{warnings.length - shown} more</summary>
                   <ul className="warnings">
-                    {warnings.slice(2).map((w) => (
+                    {warnings.slice(shown).map((w) => (
                       <li key={w.text}>
                         <Sprite name="bell" scale={2} />
                         <span>{w.text}</span>
@@ -280,13 +283,13 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
         </Card>
       )}
 
-      <AimFor onQuests={onQuests} />
+      {!focus && <AimFor onQuests={onQuests} />}
 
-      {s.story && <StoryCard />}
+      {s.story && !focus && <StoryCard />}
       {!s.intro?.active && (s.allUnlocked === false ? <LessonPath /> : <NextUp />)}
       {s.intro?.active && s.allUnlocked === false && <LessonPath folded />}
 
-      {rivals.length > 0 && feature('customers.rivals') && (
+      {rivals.length > 0 && feature('customers.rivals') && !focus && (
         <Card title="On your street" icon="shop">
           <ul className="rival-list">
             {rivals.map((c) => (
@@ -302,6 +305,8 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
         </Card>
       )}
 
+      {/* Today's numbers are all zero before the doors open, so they wait for the business view or a lesson-free day. */}
+      {(business || (!morning && !focus)) && (
       <div className="dash-tiles">
         <div className="tile">
           <Sprite name="chart" scale={3} />
@@ -333,8 +338,9 @@ export function HomePanel({ goTo, onOpen, onRunDay, onQuests }: { goTo: (t: Tab)
           </div>
         )}
       </div>
+      )}
 
-      {feature('analytics.economy') && (
+      {feature('analytics.economy') && !focus && (
         <Card className={`economy-card regime-${s.macro.regime}`} title={regime.name} icon="chart">
           <p className="small">{regime.forYou}</p>
           {business && (
